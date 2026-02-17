@@ -58,14 +58,12 @@ def normalize_key(name):
 raw_disease_details = None
 _used_encoding = None
 
-# Try utf-8 first, then fall back to cp1252 / latin-1 if needed
 try:
     with open(DISEASE_JSON_PATH, 'r', encoding='utf-8') as f:
         raw_disease_details = json.load(f)
         _used_encoding = 'utf-8'
 except UnicodeDecodeError:
     try:
-        # try with cp1252 (windows default) or latin-1 as a permissive fallback
         with open(DISEASE_JSON_PATH, 'r', encoding='cp1252') as f:
             raw_disease_details = json.load(f)
             _used_encoding = 'cp1252'
